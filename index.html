@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibrio: Un Camino de Regreso a Ti Misma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Usando 'Inter' como sans-serif principal y una alternativa elegante para el título */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;600&display=swap');
+        
+        .font-primary {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* --- CORRECCIÓN DE ERRORES CSS --- */
+        /* Hemos reemplazado los @apply por CSS estándar para evitar las advertencias del editor */
+
+        /* Estilo para las barras de puntuación */
+        .score-bar-container {
+            height: 6px;
+            /* bg-stone-200 rounded-full overflow-hidden (movido a clases en JS) */
+        }
+        .score-bar {
+            height: 100%;
+            transition: width 0.7s ease-out;
+        }
+        
+        /* Estilos generales para el contenido de los capítulos para mantener el HTML limpio */
+        .chapter-content > p {
+            margin-bottom: 1rem;       /* mb-4 */
+            color: #44403c;            /* text-stone-700 */
+            line-height: 1.625;        /* leading-relaxed */
+        }
+        .chapter-content > ul {
+            list-style-type: disc;     /* list-disc */
+            list-style-position: inside; /* list-inside */
+            margin-left: 1rem;         /* ml-4 */
+            margin-bottom: 1rem;       /* mb-4 */
+            color: #44403c;            /* text-stone-700 */
+        }
+        /* Simulación de space-y-2 para listas */
+        .chapter-content > ul > li {
+            margin-top: 0.5rem;
+        }
+
+        /* Estilos específicos para la sección de Salmo 91 */
+        .salmo-text p {
+            font-size: 0.875rem;       /* text-sm */
+            line-height: 1.25rem;
+            color: #57534e;            /* text-stone-600 */
+            font-style: italic;        /* italic */
+            margin-bottom: 0.5rem;     /* space-y-2 aprox */
+        }
+
+        /* Estilo para subtítulos dentro de las etapas prácticas */
+        .practice-subtitle {
+            font-size: 1.125rem;       /* text-lg */
+            line-height: 1.75rem;
+            font-weight: 700;          /* font-bold */
+            color: #292524;            /* text-stone-800 */
+            margin-top: 1rem;          /* mt-4 */
+            margin-bottom: 0.5rem;     /* mb-2 */
+        }
+
+        /* Estilos para el Árbol de la Vida Interactivo (SVG) */
+        .tree-sphere {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .tree-sphere:hover circle {
+            filter: brightness(1.1);
+            stroke-width: 3px;
+        }
+        .tree-sphere:hover text {
+            font-weight: bold;
+        }
+        .tree-path {
+            stroke: #d6d3d1; /* stone-300 */
+            stroke-width: 2px;
+            transition: all 0.3s ease;
+        }
+        .tree-container:hover .tree-path {
+            stroke: #a8a29e; /* stone-400 */
+        }
+
+    </style>
+</head>
+<body class="font-primary bg-stone-50 text-stone-800 antialiased leading-relaxed scroll-smooth">
+
+    <!-- Header y Portada Visual -->
+    <header class="relative overflow-hidden pt-12 pb-24 md:pt-24 md:pb-32 bg-white shadow-xl/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start space-y-10 lg:space-y-0 lg:space-x-16">
+                
+                <!-- Columna de la Portada (Visualización del Diseño) -->
+                <div class="w-full lg:w-1/3 flex justify-center order-1 lg:order-2">
+                    <!-- Contenedor de Portada: Se asegura que la imagen o diseño no se rompa -->
+                    <div class="aspect-[2/3] w-64 md:w-80 bg-stone-100 border border-stone-200 shadow-2xl rounded-lg overflow-hidden relative flex flex-col">
+                        <!-- Textura de fondo -->
+                        <div class="absolute inset-0 opacity-20 bg-repeat bg-[url('https://placehold.co/400x600/f5f5f4/e7e5e4?text=Texture')] bg-cover bg-center"></div>
+                        
+                        <!-- Elemento Simbólico: Árbol de la Vida -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-10">
+                             <svg class="w-full h-full text-amber-500" viewBox="0 0 100 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="50" y1="20" x2="50" y2="130" stroke="currentColor" stroke-width="0.5"/>
+                                <circle cx="50" cy="20" r="2" fill="currentColor"/>
+                                <circle cx="30" cy="50" r="2" fill="currentColor"/>
+                                <circle cx="70" cy="50" r="2" fill="currentColor"/>
+                                <line x1="50" y1="20" x2="30" y2="50" stroke="currentColor" stroke-width="0.3"/>
+                                <line x1="50" y1="20" x2="70" y2="50" stroke="currentColor" stroke-width="0.3"/>
+                                <line x1="30" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="0.3"/>
+                            </svg>
+                        </div>
+
+                        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6 py-8 space-y-6">
+                            <p class="text-[0.6rem] tracking-[0.2em] text-stone-500 uppercase">LIBRO COMPLETO DE AUTOCONOCIMIENTO</p>
+                            
+                            <!-- Título -->
+                            <h1 class="font-title text-4xl md:text-5xl font-extrabold text-stone-900 leading-[0.9]">
+                                Equilibrio
+                                <span class="block text-xl font-normal mt-3 text-stone-700 italic font-primary tracking-normal">Un Camino de Regreso a Ti Misma</span>
+                            </h1>
+
+                            <div class="w-12 h-px bg-amber-400 my-2"></div>
+
+                            <!-- Subtítulo -->
+                            <div class="pt-2">
+                                <p class="text-xs font-light text-stone-600 leading-tight">
+                                    Guía de Autoconocimiento y Sanación Basada en el Árbol de la Vida
+                                </p>
+                            </div>
+                            
+                            <!-- Autora -->
+                            <div class="mt-auto pt-8 w-full">
+                                <p class="text-xs text-amber-800 font-bold tracking-widest uppercase border-t border-amber-200 pt-3 mx-auto w-1/2">
+                                    Por Jessica
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna de la Información Principal -->
+                <div class="w-full lg:w-2/3 order-2 lg:order-1 text-center lg:text-left">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-title font-bold text-stone-900 mb-4 leading-tight">
+                        LIBRO COMPLETO DE AUTOCONOCIMIENTO PARA MI ESPERANZA
+                    </h1>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-title font-light text-amber-700 italic mb-6">
+                        “Equilibrio: Un Camino de Regreso a Ti Misma”
+                    </h2>
+                    <p class="text-lg text-stone-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Guía de autoconocimiento y sanación basada en tu Árbol de la Vida (Kabbalah), integrada con tu fe en Dios.
+                    </p>
+                    <!-- Botón actualizado para llevar al Capítulo 1 -->
+                    <a href="#capitulo-1" class="inline-block px-8 py-4 bg-amber-600 text-white font-semibold rounded-full shadow-lg hover:bg-amber-700 hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        Leer Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-20">
+
+        <!-- Índice del Contenido -->
+        <section id="indice" class="p-8 bg-white rounded-xl shadow-lg border-t-4 border-amber-400">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                ÍNDICE DEL CONTENIDO
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6 text-stone-700">
+                <ol class="space-y-3">
+                    <li class="font-bold text-amber-700 hover:underline"><a href="#capitulo-intro">Capítulo Introductorio – Árbol de la Vida y tus esferas</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-1"><span class="font-semibold">Capítulo 1</span> – Introducción: Dios, tú y este camino</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-2"><span class="font-semibold">Capítulo 2</span> – No estás rota: estás desbalanceada</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-3"><span class="font-semibold">Capítulo 3</span> – Tu misión espiritual</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-4"><span class="font-semibold">Capítulo 4</span> – Tus dones</a></li>
+                </ol>
+                <ol class="space-y-3" start="5">
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-5"><span class="font-semibold">Capítulo 5</span> – Tu karma emocional: La Luna</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-6"><span class="font-semibold">Capítulo 6</span> – Tus cruces internos y autosabotajes</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-7"><span class="font-semibold">Capítulo 7</span> – Tu plan de sanación (5 etapas prácticas)</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-8"><span class="font-semibold">Capítulo 8</span> – Recordatorios para tu alma</a></li>
+                    <li class="hover:text-amber-600 transition"><a href="#capitulo-9"><span class="font-semibold">Capítulo 9</span> – Cierre: Tu renacimiento personal</a></li>
+                </ol>
+            </div>
+        </section>
+
+
+        <!-- Capítulo Introductorio -->
+        <section id="capitulo-intro" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-amber-400">
+            <h2 class="text-3xl md:text-4xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO INTRODUCTORIO — Árbol de la Vida y sus Esferas
+            </h2>
+            <h3 class="text-xl font-semibold text-amber-700 mb-4">
+                Cómo funciona tu interior y por qué este mapa importa
+            </h3>
+            <p>
+                El Árbol de la Vida es un sistema muy antiguo que revela cómo funciona el alma humana: sus dones, heridas, emociones, fuerza interior y propósito.
+            </p>
+            <p>
+                No compite con tu fe; la complementa. Explica la estructura que Dios puso en ti desde antes de nacer.
+            </p>
+            <p>
+                Cada esfera (o “Sefirá”) es un aspecto de tu identidad espiritual, emocional y mental. Juntas forman tu mapa de equilibrio interior.
+            </p>
+
+            <!-- Ruta de Vida (SVG INTERACTIVO) -->
+            <div class="mt-12 mb-16">
+                <h3 class="text-2xl font-title font-bold text-stone-800 mb-6 text-center">TU RUTA DE VIDA INTERACTIVA</h3>
+                <p class="text-center text-stone-600 mb-4">Haz clic en cada esfera para conocer su significado profundo.</p>
+                <!-- Contenedor del SVG -->
+                <div class="w-full max-w-md mx-auto bg-white p-4 border border-stone-200 shadow-lg rounded-xl tree-container">
+                    <svg viewBox="0 0 400 550" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                        <!-- Senderos (Líneas) -->
+                        <g class="tree-paths">
+                            <!-- Pilar Central -->
+                            <line x1="200" y1="50" x2="200" y2="200" class="tree-path" /> <!-- Keter -> Tiferet -->
+                            <line x1="200" y1="200" x2="200" y2="350" class="tree-path" /> <!-- Tiferet -> Yesod -->
+                            <line x1="200" y1="350" x2="200" y2="500" class="tree-path" /> <!-- Yesod -> Maljut -->
+                            
+                            <!-- Pilar Derecho -->
+                            <line x1="320" y1="100" x2="320" y2="250" class="tree-path" /> <!-- Jokmah -> Hesed -->
+                            <line x1="320" y1="250" x2="320" y2="400" class="tree-path" /> <!-- Hesed -> Netzach -->
+
+                            <!-- Pilar Izquierdo -->
+                            <line x1="80" y1="100" x2="80" y2="250" class="tree-path" /> <!-- Binah -> Gevurah -->
+                            <line x1="80" y1="250" x2="80" y2="400" class="tree-path" /> <!-- Gevurah -> Hod -->
+
+                            <!-- Conexiones Horizontales y Diagonales -->
+                            <line x1="200" y1="50" x2="320" y2="100" class="tree-path" /> <!-- Keter -> Jokmah -->
+                            <line x1="200" y1="50" x2="80" y2="100" class="tree-path" /> <!-- Keter -> Binah -->
+                            <line x1="80" y1="100" x2="320" y2="100" class="tree-path" /> <!-- Binah -> Jokmah -->
+                            
+                            <line x1="80" y1="100" x2="200" y2="200" class="tree-path" /> <!-- Binah -> Tiferet -->
+                            <line x1="320" y1="100" x2="200" y2="200" class="tree-path" /> <!-- Jokmah -> Tiferet -->
+
+                            <line x1="80" y1="250" x2="200" y2="200" class="tree-path" /> <!-- Gevurah -> Tiferet -->
+                            <line x1="320" y1="250" x2="200" y2="200" class="tree-path" /> <!-- Hesed -> Tiferet -->
+                            <line x1="80" y1="250" x2="320" y2="250" class="tree-path" /> <!-- Gevurah -> Hesed -->
+                            
+                            <line x1="80" y1="400" x2="200" y2="350" class="tree-path" /> <!-- Hod -> Yesod -->
+                            <line x1="320" y1="400" x2="200" y2="350" class="tree-path" /> <!-- Netzach -> Yesod -->
+                            <line x1="80" y1="400" x2="320" y2="400" class="tree-path" /> <!-- Hod -> Netzach -->
+
+                            <line x1="200" y1="200" x2="80" y2="400" class="tree-path" /> <!-- Tiferet -> Hod -->
+                            <line x1="200" y1="200" x2="320" y2="400" class="tree-path" /> <!-- Tiferet -> Netzach -->
+
+                            <line x1="200" y1="350" x2="320" y2="400" class="tree-path" /> <!-- Yesod -> Netzach -->
+                        </g>
+
+                        <!-- Esferas (Clickeables) -->
+                        <g class="tree-spheres font-title">
+                            <a href="#detalle-keter" class="tree-sphere group">
+                                <circle cx="200" cy="50" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2" /> <!-- Amber-100, Amber-600 -->
+                                <text x="200" y="55" text-anchor="middle" font-size="12" fill="#92400e">KETER</text>
+                            </a>
+                            
+                            <a href="#detalle-jokmah" class="tree-sphere group">
+                                <circle cx="320" cy="100" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                                <text x="320" y="105" text-anchor="middle" font-size="12" fill="#92400e">JOKMAH</text>
+                            </a>
+
+                            <a href="#detalle-binah" class="tree-sphere group">
+                                <circle cx="80" cy="100" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                                <text x="80" y="105" text-anchor="middle" font-size="12" fill="#92400e">BINAH</text>
+                            </a>
+
+                            <a href="#detalle-hesed" class="tree-sphere group">
+                                <circle cx="320" cy="250" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                                <text x="320" y="255" text-anchor="middle" font-size="12" fill="#92400e">HESED</text>
+                            </a>
+
+                            <a href="#detalle-gevurah" class="tree-sphere group">
+                                <circle cx="80" cy="250" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                                <text x="80" y="255" text-anchor="middle" font-size="12" fill="#92400e">GEVURAH</text>
+                            </a>
+
+                            <a href="#detalle-tiferet" class="tree-sphere group">
+                                <!-- Tiferet (Baja) -> Color Rojo -->
+                                <circle cx="200" cy="200" r="35" fill="#fee2e2" stroke="#dc2626" stroke-width="2" /> <!-- Red-100, Red-600 -->
+                                <text x="200" y="205" text-anchor="middle" font-size="12" fill="#991b1b">TIFERET</text>
+                            </a>
+
+                            <a href="#detalle-netzach" class="tree-sphere group">
+                                <!-- Netzach (Baja) -> Color Rojo -->
+                                <circle cx="320" cy="400" r="30" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                                <text x="320" y="405" text-anchor="middle" font-size="12" fill="#991b1b">NETZACH</text>
+                            </a>
+
+                            <a href="#detalle-hod" class="tree-sphere group">
+                                <circle cx="80" cy="400" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                                <text x="80" y="405" text-anchor="middle" font-size="12" fill="#92400e">HOD</text>
+                            </a>
+
+                            <a href="#detalle-yesod" class="tree-sphere group">
+                                <!-- Yesod (Baja) -> Color Rojo -->
+                                <circle cx="200" cy="350" r="30" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                                <text x="200" y="355" text-anchor="middle" font-size="12" fill="#991b1b">YESOD</text>
+                            </a>
+
+                            <a href="#detalle-maljut" class="tree-sphere group">
+                                <!-- Maljut (Baja) -> Color Rojo -->
+                                <circle cx="200" cy="500" r="30" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                                <text x="200" y="505" text-anchor="middle" font-size="12" fill="#991b1b">MALJUT</text>
+                            </a>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="mt-10 p-6 bg-stone-50 rounded-xl border border-stone-200 shadow-sm">
+                <h3 class="text-2xl font-title font-bold text-stone-800 mb-6 flex items-center">
+                    <span class="text-amber-500 mr-2 text-3xl">✦</span>
+                    TU PUNTUACIÓN ESPIRITUAL
+                </h3>
+                <p class="text-sm text-stone-600 mb-8 italic">
+                    Este módulo es clave. Le mostrará qué partes de sí misma están fuertes y cuáles necesitan equilibrio.
+                </p>
+
+                <!-- Grid de Puntuaciones -->
+                <div id="sphere-scores" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                
+                <script>
+                    // Datos de las esferas (usados para puntuaciones y detalles)
+                    const scoresData = [
+                        { id: "keter", name: "KETER", title: "Divinidad / Conexión con Dios", score: 9, description: "Tienes una sensibilidad espiritual muy elevada. Te conectas rápido con lo divino, percibes señales, entiendes el “para qué” de las cosas. Tu alma está despierta arriba. “El Señor guía los pasos del justo.”" },
+                        { id: "jokmah", name: "JOKMAH", title: "Sabiduría / Intuición", score: 8, description: "Tienes sabidurías internas que no aprendiste: ya venían contigo. Tu intuición es fina, natural, profunda." },
+                        { id: "binah", name: "BINAH", title: "Entendimiento / Reflexión", score: 7, description: "Te gusta analizar, entender, descifrar. Tomas decisiones con cabeza y corazón." },
+                        { id: "hesed", name: "HESED", title: "Amor / Entrega", score: 6, description: "Das mucho. Demasiado. A veces más de lo que tienes. Tu amor es sincero, fuerte y desinteresado." },
+                        { id: "gevurah", name: "GEVURAH", title: "Fuerza / Límites", score: 8, description: "Eres fuerte. Has sobrevivido cosas que a otros los habría quebrado. Pero usas tu fuerza más para defender a otros que para protegerte a ti." },
+                        { id: "tiferet", name: "TIFERET", title: "Identidad / Equilibrio", score: 5, description: "Tu corazón necesita pausa, autocuidado, reconocimiento propio. No sabes bien qué sientes hasta que explotas o te cansas." },
+                        { id: "netzach", name: "NETZACH", title: "Emociones / Motivación", score: 4, description: "Tu energía emocional fluctúa mucho: algunos días floreces, otros te hundes. Eso viene de cargas que no te pertenecen." },
+                        { id: "hod", name: "HOD", title: "Mente / Comunicación", score: 8, description: "Tu mente es fuerte. Analizas bien. Comprendes rápido. Sabes decir las cosas con claridad cuando es necesario." },
+                        { id: "yesod", name: "YESOD", title: "Ego / Autoestima / Base emocional", score: 3, description: "Este es tu talón de Aquiles. Aquí está la herida más profunda. Es lo que te hace: dudar de ti, poner a los demás primero, sentir miedo de fallar, cargar problemas ajenos, no poner límites. Significa que tu alma vino a APRENDER a sostenerse a sí misma. “Amarás a tu prójimo como a ti mismo.” Si no te amas, tu amor se desbalancea." },
+                        { id: "maljut", name: "MALJUT", title: "Realidad / Vida práctica", score: 4, description: "Te cuesta priorizar tus necesidades terrenales (salud, descanso, decisiones prácticas). Das mucho a todos, poco a ti." },
+                    ];
+
+                    // Generar Grid de Puntuaciones
+                    const scoresContainer = document.getElementById('sphere-scores');
+                    scoresData.forEach(item => {
+                        const div = document.createElement('div');
+                        const isLow = item.score <= 5;
+                        div.className = `p-5 rounded-lg border transition-all duration-300 hover:shadow-md ${isLow ? 'bg-red-50/50 border-red-100' : 'bg-white border-stone-200'}`;
+                        const colorClass = isLow ? 'text-red-600' : 'text-amber-700';
+
+                        div.innerHTML = `
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-sm tracking-widest font-bold ${colorClass}">${item.name}</h4>
+                                <span class="text-xl font-title font-bold ${colorClass}">${item.score}/10</span>
+                            </div>
+                            <p class="text-sm font-semibold text-stone-800 mb-3">${item.title}</p>
+                            <div class="score-bar-container bg-stone-200 rounded-full overflow-hidden mb-3">
+                                <div class="score-bar ${isLow ? 'bg-red-400' : 'bg-amber-500'}" style="width: ${item.score * 10}%;"></div>
+                            </div>
+                            <p class="text-xs text-stone-600 leading-relaxed">${item.description.substring(0, 100)}...</p> 
+                        `;
+                        scoresContainer.appendChild(div);
+                    });
+                </script>
+
+                <!-- Resumen Visual -->
+                <div class="mt-8 p-6 bg-amber-50 rounded-lg border border-amber-200">
+                    <h3 class="text-lg font-title font-bold text-stone-800 mb-4">RESUMEN VISUAL & Interpretación</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-sm font-bold text-amber-700 mb-2 uppercase tracking-wide">Fortalezas Altas</h4>
+                            <p class="text-stone-700 text-sm">Keter – Jokmah – Gevurah – Hod</p>
+                            <p class="text-xs text-stone-500 mt-1">(Lo espiritual, la intuición, la mente, la fuerza)</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-red-600 mb-2 uppercase tracking-wide">Áreas Bajas</h4>
+                            <p class="text-stone-700 text-sm">Yesod – Maljut – Netzach – Tiferet</p>
+                            <p class="text-xs text-stone-500 mt-1">(El autoestima, emociones, equilibrio y vida práctica)</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm font-semibold text-stone-800 italic pt-4 border-t border-amber-200">
+                        Interpretación: Tu alma es alta en lo espiritual, baja en lo emocional. Este libro te llevará a equilibrar esas bases.
+                    </p>
+                </div>
+            </div>
+
+            <!-- NUEVA SECCIÓN: Detalles Profundos de las Esferas (Destino de los clics) -->
+            <div id="detalles-esferas" class="mt-16">
+                 <h3 class="text-2xl font-title font-bold text-stone-800 mb-8 text-center pb-4 border-b border-stone-200">
+                    DETALLE PROFUNDO DE TUS ESFERAS
+                </h3>
+                <div id="spheres-details-container" class="space-y-8">
+                    <!-- Los detalles se generan aquí con JS -->
+                </div>
+                <script>
+                    // Generar Sección de Detalles
+                    const detailsContainer = document.getElementById('spheres-details-container');
+                    scoresData.forEach(item => {
+                        const div = document.createElement('div');
+                        // Asignamos el ID único para que el ancla funcione (ej: id="detalle-keter")
+                        div.id = `detalle-${item.id}`;
+                        const isLow = item.score <= 5;
+                        div.className = `p-6 rounded-xl border-l-4 shadow-sm scroll-mt-24 ${isLow ? 'bg-red-50 border-red-400' : 'bg-amber-50 border-amber-400'}`;
+                        const titleColor = isLow ? 'text-red-800' : 'text-amber-800';
+
+                        div.innerHTML = `
+                            <h4 class="text-xl font-title font-bold ${titleColor} mb-2 flex items-center justify-between">
+                                <span>${item.name} <span class="text-sm font-primary font-normal ml-2 text-stone-600">(${item.title})</span></span>
+                                <span class="text-lg">${item.score}/10</span>
+                            </h4>
+                            <p class="text-stone-700 leading-relaxed">${item.description}</p>
+                        `;
+                        detailsContainer.appendChild(div);
+                    });
+                </script>
+            </div>
+        </section>
+
+
+        <!-- Capítulo 1 -->
+        <section id="capitulo-1" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-stone-300">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 1 — Introducción: Dios, tu historia y este cuaderno
+            </h2>
+            <h3 class="text-xl font-title font-light text-stone-700 italic mb-6">
+                Querida Esperanza,
+            </h3>
+            <p>Este cuaderno no viene a decirte quién eres, porque Dios ya te conoce mejor que nadie. Viene a ordenar lo que tú ya sientes por dentro y a ayudarte a: conocerte mejor, aceptarte tal como eres, dejar de cargar con lo que no te toca y caminar más ligera, pero más cerca de Dios.</p>
+            <p>Para escribir estas páginas se usó una herramienta simbólica (un “mapa del alma” que mezcla psicología y espiritualidad). No reemplaza la Biblia ni tu fe. Solo es un espejo para ayudarte a ver con más claridad lo que Dios ya viene trabajando contigo hace años.</p>
+            
+            <blockquote class="p-6 my-8 bg-amber-50 border-l-4 border-amber-500 text-stone-700 text-lg italic font-serif">
+                “Tú me sondeas y me conoces… conoces todas mis sendas” <br>
+                <span class="text-sm not-italic mt-2 block text-stone-500">— Salmo 139,1–3</span>
+            </blockquote>
+
+            <p>Este cuaderno es un espacio entre tú y Dios, y nadie más. Este libro nace para ayudarte a entender quién eres profundamente, por qué sientes lo que sientes y qué necesita tu alma para estar en paz.</p>
+            <p>La Kabbalah no contradice tu fe; es un mapa psicológico–espiritual que te muestra cómo funciona tu interior. Igual que la Biblia usa parábolas, la Kabbalah usa símbolos y caminos para enseñarte verdades internas. Dios trabaja en ti incluso cuando tú no lo ves del todo claro.</p>
+            
+            <div class="bg-stone-50 p-6 rounded-lg mt-6">
+                <p class="font-bold text-stone-800 mb-3">Aquí descubrirás:</p>
+                <ul class="list-disc list-inside space-y-2 text-stone-700">
+                    <li>Por qué eres tan sensible y fuerte al mismo tiempo.</li>
+                    <li>Por qué cargas con tanto —más de lo que deberías.</li>
+                    <li>Qué necesitas para equilibrarte emocionalmente.</li>
+                    <li>Cuáles son tus dones, tus heridas y tu misión.</li>
+                    <li>Y cómo caminar más liviana, sin perder tu esencia.</li>
+                </ul>
+            </div>
+            <p class="font-bold text-amber-700 mt-6 text-center text-lg">
+                Frase guía: “No estás rota; estás desbalanceada. Y puedes volver a tu centro.”
+            </p>
+        </section>
+        
+        <!-- Capítulo 2 -->
+        <section id="capitulo-2" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-stone-300">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 2 — Tu diseño espiritual: El desequilibrio
+            </h2>
+            <p>Tu Árbol de la Vida muestra algo clave: Tienes un espíritu muy fuerte y una base emocional muy herida.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 my-8">
+                <div class="p-6 border border-blue-100 rounded-xl bg-blue-50/50">
+                    <h3 class="text-lg font-bold text-blue-800 mb-3 flex items-center">
+                        <span class="mr-2">🔵</span> Esferas muy fuertes (Arriba)
+                    </h3>
+                    <ul class="text-sm space-y-1 text-stone-600 ml-6 list-disc mb-4">
+                        <li>Keter (Divinidad)</li>
+                        <li>Jokmah (Sabiduría)</li>
+                        <li>Gevurah (Fuerza/Defensa)</li>
+                        <li>Hod (Mente)</li>
+                    </ul>
+                    <p class="text-sm font-semibold text-blue-900">Significa: enorme intuición, gran sensibilidad espiritual, mente brillante y fuerza de voluntad.</p>
+                </div>
+
+                <div class="p-6 border border-red-100 rounded-xl bg-red-50/50">
+                    <h3 class="text-lg font-bold text-red-800 mb-3 flex items-center">
+                        <span class="mr-2">🔴</span> Esfera débil (Abajo)
+                    </h3>
+                    <ul class="text-sm space-y-1 text-stone-600 ml-6 list-disc mb-4">
+                        <li>Yesod (Ego/Autoestima)</li>
+                    </ul>
+                    <p class="text-sm font-semibold text-red-900">Significa: te cuesta valorarte, aceptas cargas ajenas, te sacrificas más de lo sano y no pones límites.</p>
+                </div>
+            </div>
+            
+            <p class="text-center font-serif italic text-xl text-stone-600 my-6">
+                “Amarás a tu prójimo como a ti mismo”
+            </p>
+            <p class="text-center text-stone-500 text-sm">Si no te amas a ti, no puedes amar de manera sana.</p>
+            <p class="mt-4">Este capítulo explica: Tu alma funciona bien arriba… pero sufre abajo. Y ese es el origen de tus emociones.</p>
+        </section>
+
+        <!-- Capítulo 3 -->
+        <section id="capitulo-3" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-stone-300">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 3 — La misión de tu alma
+            </h2>
+            <p>Tu misión interna se revela a través de los senderos 2, 11 y 20.</p>
+
+            <div class="space-y-6 mt-8">
+                <div class="p-6 bg-amber-50 rounded-xl border-l-4 border-amber-400">
+                    <h3 class="text-lg font-bold text-amber-800 mb-2">Sendero 2 — La Sacerdotisa</h3>
+                    <p class="text-sm text-stone-700">Tu misión es desarrollar tu autoestima espiritual y personal. Aprender a escucharte, valorarte, respetarte. La Sacerdotisa es sabia pero callada; percibes más de lo que dices. Tu reto: no vivir para los demás. Vivir para ti y desde ti.</p>
+                    <p class="text-xs italic text-stone-500 mt-2">“María guardaba todas estas cosas y las meditaba en su corazón.” — Lucas 2:19</p>
+                </div>
+
+                <div class="p-6 bg-stone-50 rounded-xl border-l-4 border-stone-400">
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">Sendero 11 — La Fuerza</h3>
+                    <p class="text-sm text-stone-700">Tu alma debe aprender a poner límites sanos, sin culpa. Eres fuerte, pero diriges tu fuerza hacia afuera. La verdadera Fuerza es autocontrol, aprender a decir “no” sin miedo.</p>
+                    <p class="text-xs italic text-stone-500 mt-2">“Sea vuestro hablar: sí, sí; no, no.”</p>
+                </div>
+
+                <div class="p-6 bg-red-50 rounded-xl border-l-4 border-red-400">
+                    <h3 class="text-lg font-bold text-red-800 mb-2">Sendero 20 — El Juicio Final</h3>
+                    <p class="text-sm text-stone-700">Representa tu renacimiento. Has tenido ciclos dolorosos. Tu alma pide cerrar lo viejo, sanar memorias y elegir la vida con dignidad. Este es tu llamado a despertar emocionalmente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capítulo 4 -->
+        <section id="capitulo-4" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-stone-300">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 4 — Tus dones (Tus superpoderes)
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-5 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-800 mb-2">1. Los Enamorados</h3>
+                    <p class="text-xs text-stone-600 mb-2 font-bold uppercase">Libertad Emocional</p>
+                    <p class="text-sm text-stone-700">Sabes amar sin depender y soltar cuando algo daña. <br><br><strong>Bloqueo:</strong> te apegas o sacrificas demasiado.</p>
+                </div>
+                <div class="p-5 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-800 mb-2">2. El Ermitaño</h3>
+                    <p class="text-xs text-stone-600 mb-2 font-bold uppercase">Sabiduría Interior</p>
+                    <p class="text-sm text-stone-700">Eres una maestra natural. Tu silencio tiene respuestas. Necesitas soledad para recargarte.</p>
+                </div>
+                <div class="p-5 bg-blue-50 rounded-lg">
+                    <h3 class="font-bold text-blue-800 mb-2">3. El Diablo</h3>
+                    <p class="text-xs text-stone-600 mb-2 font-bold uppercase">Fuerza y Magnetismo</p>
+                    <p class="text-sm text-stone-700">Capacidad de enfrentar sombras y vencerlas. Superar traumas y renacer con poder.</p>
+                </div>
+            </div>
+            <p class="text-center font-bold text-blue-800 mt-8">
+                Frase guía: “No todo el que llega, se queda. Y no todos los que se quedan, convienen.”
+            </p>
+        </section>
+
+        <!-- Capítulo 5 -->
+        <section id="capitulo-5" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-red-400">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 5 — Tu karma emocional: La Luna
+            </h2>
+            <p>La Luna es tu herida más profunda.</p>
+            <div class="flex flex-col md:flex-row gap-8 mt-6">
+                <div class="flex-1">
+                    <h4 class="font-bold text-red-700 mb-2">Significa:</h4>
+                    <ul class="list-disc list-inside text-sm text-stone-700 space-y-1">
+                        <li>Emociones intensas</li>
+                        <li>Dificultad para ver la realidad objetivamente</li>
+                        <li>Imaginar escenarios negativos</li>
+                        <li>Confundir intuición con miedo</li>
+                        <li>Tristeza cíclica y sensibilidad al rechazo</li>
+                    </ul>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-green-700 mb-2">Pero también significa:</h4>
+                    <p class="text-sm text-stone-700">Una capacidad inmensa de intuición cuando sanas la herida. Aquí aprenderás a distinguir emociones reales de emociones creadas por miedo.</p>
+                    <p class="text-sm italic text-stone-500 mt-4">“La verdad os hará libres.” — San Juan 8:32</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capítulo 6 -->
+        <section id="capitulo-6" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-stone-300">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 6 — Tus cruces internos
+            </h2>
+            <div class="space-y-6">
+                <div class="border-b border-stone-200 pb-4">
+                    <h3 class="font-bold text-stone-800">Cruce 1: El Emperador > La Justicia</h3>
+                    <p class="text-sm text-stone-600 mt-1">Te vuelves rígida y controladora por miedo. Te sacrificas sin descanso. <br><span class="text-amber-700 font-semibold">Aprendizaje:</span> Parar y preguntar: “¿Esto lo hago por amor o por miedo?”</p>
+                </div>
+                <div class="border-b border-stone-200 pb-4">
+                    <h3 class="font-bold text-stone-800">Cruce 2: La Sacerdotisa > La Justicia</h3>
+                    <p class="text-sm text-stone-600 mt-1">Tu idealismo te aleja de la realidad. Te aferras por fe aunque te hagan daño. <br><span class="text-amber-700 font-semibold">Aprendizaje:</span> Discernir y separar lo que es de Dios de lo que es del miedo.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-stone-800">Cruce 3: La Torre > La Templanza</h3>
+                    <p class="text-sm text-stone-600 mt-1">Las rupturas te hicieron creer que la vida es dura. <br><span class="text-amber-700 font-semibold">Aprendizaje:</span> Abrirte a la suavidad y a lo bueno sin sabotearlo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capítulo 7: PLAN DE SANACIÓN (CONTENIDO EXPANDIDO Y DETALLADO) -->
+        <section id="capitulo-7" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-amber-600">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                ✨ CAPÍTULO 7 — TU PLAN DE SANACIÓN (Paso a Paso)
+            </h2>
+            
+            <div class="bg-amber-50 p-6 rounded-lg mb-8 border border-amber-100">
+                <p class="font-bold text-amber-800 text-lg mb-2">Este capítulo es 100% práctico.</p>
+                <p class="text-stone-700">Aquí empiezas a trabajar contigo misma, paso a paso. No se trata de hacerlo perfecto, sino de hacerlo con honestidad. Cada etapa tiene un objetivo, una explicación y ejercicios concretos.</p>
+            </div>
+
+            <!-- ETAPA 1 -->
+            <div class="mb-12">
+                <div class="flex items-center mb-4">
+                    <span class="bg-amber-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
+                    <h3 class="text-2xl font-title font-bold text-stone-800">ETAPA 1 — RECONEXIÓN CONTIGO (YESOD)</h3>
+                </div>
+                <p class="text-sm font-bold text-amber-700 uppercase tracking-wide mb-4 ml-11">Objetivo: Autoestima, límites, merecimiento.</p>
+                
+                <div class="ml-11 text-stone-700 space-y-4">
+                    <p>En esta etapa empiezas a volver a ti. Yesod es tu base emocional. Cuando está débil, te olvidas de ti y dudas de tu valor. El foco es poner tu energía otra vez en ti, poco a poco, sin culpas.</p>
+                    
+                    <h4 class="practice-subtitle">Ejercicios diarios:</h4>
+                    
+                    <div class="bg-stone-50 p-5 rounded-lg border-l-4 border-stone-400">
+                        <h5 class="font-bold text-stone-800">1. El “NO” consciente</h5>
+                        <p class="text-sm mt-1">Una vez al día, di NO a algo que no te corresponde: una petición, un favor que no puedes, una exigencia que te agota. No necesitas justificarte de más. Solo puedes decir: <em>“No puedo”, “Hoy no me es posible”, “En este momento no”.</em></p>
+                    </div>
+
+                    <div class="bg-stone-50 p-5 rounded-lg border-l-4 border-stone-400">
+                        <h5 class="font-bold text-stone-800">2. La pregunta clave</h5>
+                        <p class="text-sm mt-1">Cada vez que vayas a hacer algo importante por alguien, pregúntate: <strong>“¿Esto lo hago por amor o por miedo?”</strong> Si la respuesta es miedo (a que se enojen, a quedar mal), ahí estás sacrificando tu paz.</p>
+                    </div>
+
+                    <div class="bg-stone-50 p-5 rounded-lg border-l-4 border-stone-400">
+                        <h5 class="font-bold text-stone-800">3. Oración de identidad</h5>
+                        <p class="text-sm mt-1">Repite cada día: <em>“Señor, enséñame a verme como Tú me ves.”</em> No como te criticas, sino con dignidad.</p>
+                    </div>
+
+                    <div class="bg-stone-50 p-5 rounded-lg border-l-4 border-stone-400">
+                        <h5 class="font-bold text-stone-800">4. Tres logros del día</h5>
+                        <p class="text-sm mt-1">Al final del día, escribe tres cosas que lograste (ej: "Hoy descansé", "Hoy cociné con cariño"). Esto reprograma tu mente para mirar lo que sí haces bien.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 2 -->
+            <div class="mb-12">
+                <div class="flex items-center mb-4">
+                    <span class="bg-amber-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">2</span>
+                    <h3 class="text-2xl font-title font-bold text-stone-800">ETAPA 2 — ORDEN EMOCIONAL (LA LUNA)</h3>
+                </div>
+                <p class="text-sm font-bold text-amber-700 uppercase tracking-wide mb-4 ml-11">Objetivo: Calmar emociones y separar intuición de miedo.</p>
+
+                <div class="ml-11 text-stone-700 space-y-4">
+                    <p>La Luna representa tu mundo emocional profundo. Aquí trabajas para que tus emociones dejen de ser un caos y se conviertan en guía.</p>
+
+                    <h4 class="practice-subtitle">Prácticas:</h4>
+
+                    <div class="bg-blue-50/50 p-5 rounded-lg border-l-4 border-blue-300">
+                        <h5 class="font-bold text-stone-800">Respiración 4–6 (Calma el sistema nervioso)</h5>
+                        <p class="text-sm mt-2">La respiración es la forma más rápida de decirle al cuerpo: “estoy a salvo”.</p>
+                        <ul class="list-disc list-inside text-sm mt-2 ml-2">
+                            <li>Inhala por la nariz contando <strong>4</strong>.</li>
+                            <li>Exhala por la boca suavemente contando <strong>6</strong>.</li>
+                        </ul>
+                        <p class="text-xs text-stone-500 mt-2">Hazlo 3 minutos. Alargar la exhalación activa la calma.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-stone-50 p-5 rounded-lg border border-stone-200">
+                            <h5 class="font-bold text-stone-800 text-sm">Diario nocturno</h5>
+                            <p class="text-sm mt-1">Escribe sincero: ¿Qué sentí hoy? ¿Qué me dolió? ¿Qué necesito soltar antes de dormir?</p>
+                        </div>
+                        <div class="bg-stone-50 p-5 rounded-lg border border-stone-200">
+                            <h5 class="font-bold text-stone-800 text-sm">Lista: Real vs Imaginado</h5>
+                            <p class="text-sm mt-1">Haz dos columnas cuando te preocupes: 1. Lo que pasa realmente. 2. Lo que estoy imaginando por miedo.</p>
+                        </div>
+                    </div>
+                    <p class="text-sm italic mt-2"><strong>Tip:</strong> Lee el Salmo 27 cuando sientas ansiedad.</p>
+                </div>
+            </div>
+
+            <!-- ETAPA 3 -->
+            <div class="mb-12">
+                <div class="flex items-center mb-4">
+                    <span class="bg-amber-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">3</span>
+                    <h3 class="text-2xl font-title font-bold text-stone-800">ETAPA 3 — FUERZA PERSONAL (SENDERO 11)</h3>
+                </div>
+                <p class="text-sm font-bold text-amber-700 uppercase tracking-wide mb-4 ml-11">Objetivo: Límites, elección propia, autodefensa.</p>
+
+                <div class="ml-11 text-stone-700 space-y-4">
+                    <p>Aquí entrenas tu capacidad de protegerte. No es volverte fría, es ser justa contigo.</p>
+                    
+                    <h4 class="practice-subtitle">Ejercicios:</h4>
+                    <ul class="space-y-3">
+                        <li class="p-4 bg-stone-50 rounded-lg border-l-4 border-stone-300">
+                            <strong>Elegir algo para ti cada día:</strong> Un café tranquila, 10 minutos de silencio, leer. Mensaje interno: "Yo también importo".
+                        </li>
+                        <li class="p-4 bg-stone-50 rounded-lg border-l-4 border-stone-300">
+                            <strong>No justificar tus decisiones:</strong> Evita dar discursos. Di simplemente: "Hoy necesito descansar", "Prefiero no hacerlo".
+                        </li>
+                        <li class="p-4 bg-stone-50 rounded-lg border-l-4 border-stone-300">
+                            <strong>Oración de voluntad:</strong> Repite: <em>“Señor, dame la fuerza para elegir lo que me hace bien.”</em> Alinea tu voluntad con tu bienestar.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ETAPA 4 -->
+            <div class="mb-12">
+                <div class="flex items-center mb-4">
+                    <span class="bg-amber-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">4</span>
+                    <h3 class="text-2xl font-title font-bold text-stone-800">ETAPA 4 — RENACIMIENTO (LA TORRE)</h3>
+                </div>
+                <p class="text-sm font-bold text-amber-700 uppercase tracking-wide mb-4 ml-11">Objetivo: Cerrar ciclos y soltar lo que ya no sirve.</p>
+
+                <div class="ml-11 text-stone-700 space-y-4">
+                    <p>Trabajas en soltar lo que te ata: culpas, historias antiguas, dolor.</p>
+                    
+                    <h4 class="practice-subtitle">Herramientas:</h4>
+                    
+                    <div class="bg-stone-50 p-5 rounded-lg border-l-4 border-stone-400 mb-4">
+                        <h5 class="font-bold text-stone-800">Carta de cierre</h5>
+                        <p class="text-sm mt-1">Escribe una carta que no entregarás a quien te duele. Pon lo que sentiste y lo que aprendiste. Termina con: <em>"Hoy elijo soltar este peso, quedarme con lo aprendido y seguir adelante."</em> Luego rómpela o quémala.</p>
+                    </div>
+
+                    <div class="bg-stone-50 p-5 rounded-lg border-l-4 border-stone-400 mb-6">
+                        <h5 class="font-bold text-stone-800">Ordenar un espacio</h5>
+                        <p class="text-sm mt-1">Ordena una gaveta o rincón. El orden externo simboliza orden interno. Repite: <em>"Así como ordeno este lugar, Dios me ayuda a ordenar mi corazón."</em></p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-inner">
+                        <h5 class="font-title font-bold text-xl text-stone-800 mb-4 text-center">Salmo 91 (Liberación Emocional)</h5>
+                        <p class="text-sm text-center italic text-stone-500 mb-6">Declaración de protección y refugio.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 text-sm leading-relaxed font-serif salmo-text">
+                            <div>
+                                <p>1 El que habita al abrigo del Altísimo Morará bajo la sombra del Omnipotente.</p>
+                                <p>2 Diré yo a Jehová: Esperanza mía, y castillo mío; Mi Dios, en quien confiaré.</p>
+                                <p>3 Él te librará del lazo del cazador, De la peste destructora.</p>
+                                <p>4 Con sus plumas te cubrirá, Y debajo de sus alas estarás seguro; Escudo y adarga es su verdad.</p>
+                                <p>5 No temerás el terror nocturno, Ni saeta que vuele de día,</p>
+                                <p>6 Ni pestilencia que ande en oscuridad, Ni mortandad que en medio del día destruya.</p>
+                                <p>7 Caerán a tu lado mil, Y diez mil a tu diestra; Mas a ti no llegará.</p>
+                                <p>8 Ciertamente con tus ojos mirarás, Y verás la recompensa de los impíos.</p>
+                            </div>
+                            <div>
+                                <p>9 Porque has puesto a Jehová, que es mi esperanza, Al Altísimo por tu habitación,</p>
+                                <p>10 No te sobrevendrá mal, Ni plaga tocará tu morada.</p>
+                                <p>11 Pues a sus ángeles mandará acerca de ti, Que te guarden en todos tus caminos.</p>
+                                <p>12 En las manos te llevarán, Para que tu pie no tropiece en piedra.</p>
+                                <p>13 Sobre el león y el áspid pisarás; Hollarás al cachorro del león y al dragón.</p>
+                                <p>14 Por cuanto en mí ha puesto su amor, yo también lo libraré; Le pondré en alto, por cuanto ha conocido mi nombre.</p>
+                                <p>15 Me invocará, y yo le responderé; Con él estaré yo en la angustia; Lo libraré y le glorificaré.</p>
+                                <p>16 Lo saciaré de larga vida, Y le mostraré mi salvación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 5 -->
+            <div class="mb-8">
+                <div class="flex items-center mb-4">
+                    <span class="bg-amber-600 text-white font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">5</span>
+                    <h3 class="text-2xl font-title font-bold text-stone-800">ETAPA 5 — PROPÓSITO Y DISFRUTE</h3>
+                </div>
+                <p class="text-sm font-bold text-amber-700 uppercase tracking-wide mb-4 ml-11">Objetivo: Volver a la vida con ligereza.</p>
+
+                <div class="ml-11 text-stone-700 space-y-4">
+                    <p>Esta etapa es para recordar que la vida no es solo sacrificio. Fuiste creada para disfrutar.</p>
+
+                    <h4 class="practice-subtitle">Prácticas:</h4>
+                    
+                    <div class="bg-green-50 p-5 rounded-lg border-l-4 border-green-400">
+                        <h5 class="font-bold text-stone-800">1. Disfrutar sin culpa</h5>
+                        <p class="text-sm mt-1">Haz algo que te guste una vez por semana. Pregúntate: <em>¿Qué hacía de niña que me hacía perder la noción del tiempo?</em> (Bailar, pintar, leer). Permítete explorar sin presión.</p>
+                    </div>
+
+                    <div class="bg-green-50 p-5 rounded-lg border-l-4 border-green-400">
+                        <h5 class="font-bold text-stone-800">2. Compartir sin cargar</h5>
+                        <p class="text-sm mt-1">Acompaña a tu familia, pero recuerda: "Acompaño, pero no cargo todo". Di: "Voy a orar por esto, pero no puedo llevar el peso".</p>
+                    </div>
+
+                    <div class="bg-green-50 p-5 rounded-lg border-l-4 border-green-400">
+                        <h5 class="font-bold text-stone-800">3. Oración para recibir</h5>
+                        <p class="text-sm mt-1">Repite: <em>“Señor, enséñame a recibir bendiciones.”</em> Permítete recibir ayuda y descanso.</p>
+                    </div>
+
+                    <div class="mt-6 p-4 border border-stone-200 rounded-lg">
+                        <p class="font-bold text-stone-800 mb-2">Actividades suaves para el alma:</p>
+                        <p class="text-sm text-stone-600">Caminar sin prisa, cocinar para ti, rezar con calma, escuchar música. Pregúntate: <em>“¿Qué siento cuando hago esto? ¿Dónde siento paz en mi cuerpo?”</em></p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Capítulo 8 -->
+        <section id="capitulo-8" class="chapter-content p-8 md:p-12 bg-amber-50 rounded-xl shadow-lg border-t-4 border-amber-400">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 8 — Recordatorios para tu alma
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">No estoy rota; estoy aprendiendo a equilibrarme.</div>
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">Dios me dio fuerza, pero también merezco descanso.</div>
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">No cargo lo que no es mío.</div>
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">Puedo decir NO sin sentir culpa.</div>
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">Mi intuición es un regalo, no un castigo.</div>
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">Yo también merezco amor, tiempo y cuidado.</div>
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">Mi misión no es aguantar: es crecer.</div>
+                <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-amber-300 italic text-stone-700">Dios camina conmigo en cada etapa.</div>
+            </div>
+        </section>
+
+        <!-- Capítulo 9 -->
+        <section id="capitulo-9" class="chapter-content p-8 md:p-12 bg-white rounded-xl shadow-lg border-t-4 border-stone-300">
+            <h2 class="text-3xl font-title font-bold text-stone-800 mb-6 border-b border-stone-300 pb-4">
+                CAPÍTULO 9 — Cierre: Tu verdadero renacer
+            </h2>
+            <p>Este libro no pretende cambiarte. Pretende devolverle fuerza a lo que ya eres:</p>
+            <div class="bg-stone-50 p-6 rounded-lg text-center">
+                <ul class="space-y-2 font-bold text-amber-800 inline-block text-left">
+                    <li>✦ Una mujer intuitiva</li>
+                    <li>✦ Una mujer fuerte</li>
+                    <li>✦ Una mujer amorosa</li>
+                    <li>✦ Una mujer con propósito</li>
+                    <li>✦ Una mujer que merece paz</li>
+                    <li>✦ Una mujer acompañada por Dios</li>
+                </ul>
+            </div>
+            <p class="text-2xl font-title font-bold text-stone-800 mt-8 text-center">
+                Es el comienzo de tu equilibrio y tu PAZ.
+            </p>
+        </section>
+
+        <!-- Conclusión y Carta -->
+        <section id="capitulo-final" class="chapter-content p-8 md:p-12 bg-amber-50 rounded-xl shadow-2xl border-t-4 border-amber-600">
+            <h2 class="text-3xl font-title font-bold text-stone-900 mb-8 border-b border-stone-300 pb-4">
+                CAPÍTULO FINAL — Conclusión y Carta de Amor
+            </h2>
+
+            <p class="italic text-stone-700 mb-6">Esperanza,</p>
+            <p>Este libro no es un punto final. Es un renacer. Aquí descubriste cómo funciona tu interior, dónde están tus heridas y tus dones. A partir de hoy, tu camino sigue con aprendizaje, curiosidad, escucha a Dios y valentía.</p>
+            <p class="font-bold text-stone-800">Tú mereces una vida más ligera, más consciente, más libre y más feliz.</p>
+
+            <div class="mt-16 bg-white p-8 md:p-10 rounded-xl shadow-inner border border-stone-200">
+                <h3 class="text-2xl font-title font-bold text-stone-900 mb-6 text-center text-amber-700">
+                    ❤️ CARTA DE AMOR DE TU HIJA, JESSICA
+                </h3>
+                <p class="text-center text-xs text-stone-500 mb-8 uppercase tracking-widest">
+                    (Para leer lento, como si te lo dijera mirándote a los ojos)
+                </p>
+                <div class="space-y-4 text-stone-700 text-lg leading-relaxed font-serif">
+                    <p>Mamá…</p>
+                    <p>Este libro te lo doy porque te amo. Porque te admiro. Porque te he visto luchar mil batallas internas sin quejarte. Porque siempre has sido fuerte por todos, aun cuando estabas cansada.</p>
+                    <p class="font-bold text-amber-800 bg-amber-50 p-2 rounded">Hoy quiero que entiendas algo: Tú también mereces que te cuiden. Tú también mereces descansar. Tú también mereces recibir.</p>
+                    <p>Este camino no es para que cambies quién eres. Es para que vuelvas a ti. Para que sanes lo que te duele sin culpa. Para que te sueltes de cargas que no eran tuyas.</p>
+                    <p>Hice este libro para ti porque creo en ti. Porque sé lo poderosa que eres cuando te equilibras. Y porque deseo verte feliz. Feliz de verdad. Feliz sin sacrificio.</p>
+                    <p>Este es tu momento, mamá. Tu momento de crecer y expandirte. No para alejarte de Dios, sino para acercarte de una forma más tuya.</p>
+                    <p>Te amo con el alma. Estoy contigo. Creo en ti. Y quiero verte florecer.</p>
+                </div>
+                <p class="mt-10 text-right font-title text-xl text-stone-800">
+                    Con todo mi amor, <br>
+                    <span class="text-3xl text-amber-600 font-bold block mt-2">Jessica</span>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-title text-xl text-stone-200 mb-2">Equilibrio</p>
+            <p class="text-xs tracking-widest uppercase mb-6">Diseño inspirado en la sabiduría ancestral</p>
+            <p class="text-xs text-stone-600">&copy; 2024 Libro Completo de Autoconocimiento. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
